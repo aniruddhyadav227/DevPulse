@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="DevPulse — your developer journey, visualized. Track projects, skills, coding sessions, and public GitHub activity.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%238b5cf6'/%3E%3Cpath d='M10 26h5V15h-5zm8 0h5V9h-5zm8 0h5V12h-5z' fill='white'/%3E%3C/svg%3E">
+  <title>DevPulse — Your Developer Journey, Visualized</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" data-page="overview" aria-label="DevPulse overview">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">dev<span>pulse</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <a href="#overview" class="nav-link active" data-page="overview"><span class="nav-icon">◫</span><span>Overview</span></a>
+        <a href="#github" class="nav-link" data-page="github"><span class="nav-icon">⌘</span><span>GitHub analytics</span></a>
+        <a href="#contributions" class="nav-link" data-page="contributions"><span class="nav-icon">▦</span><span>Contributions</span></a>
+        <a href="#projects" class="nav-link" data-page="projects"><span class="nav-icon">◈</span><span>My projects</span><span class="nav-count" id="project-count">0</span></a>
+        <a href="#skills" class="nav-link" data-page="skills"><span class="nav-icon">✳</span><span>Skill tracker</span></a>
+        <a href="#productivity" class="nav-link" data-page="productivity"><span class="nav-icon">◷</span><span>Productivity</span></a>
+        <a href="#achievements" class="nav-link" data-page="achievements"><span class="nav-icon">♧</span><span>Achievements</span></a>
+        <a href="#analytics" class="nav-link" data-page="analytics"><span class="nav-icon">▤</span><span>Analytics</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="#settings" class="nav-link" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        <div class="sidebar-note"><span class="pulse-dot"></span><span>All your data stays on this device</span></div>
+        <button class="collapse-button" id="collapse-sidebar" type="button"><span>⇤</span><span class="collapse-label">Collapse sidebar</span></button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open navigation" type="button">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong id="current-page-label">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="global-search"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="Search anything..." aria-label="Search projects, skills, and repositories"><kbd>⌘ K</kbd></label>
+          <button class="icon-button notification-button" id="notifications-button" type="button" aria-label="View notifications">♧<i></i></button>
+          <button class="profile-chip" id="profile-shortcut" type="button" aria-label="Open settings"><img id="top-avatar" alt="" hidden><span id="top-initials">DP</span></button>
+        </div>
+      </header>
+      <div class="content-area" id="app-content" tabindex="-1"></div>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" data-action="close-modal" aria-label="Close dialog">×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+</body>
+</html>
